@@ -1,21 +1,7 @@
 from typing import Optional, List
 from sqlmodel import Field, SQLModel, Relationship
+from datetime import datetime
 
-class Book(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
-    title: str = Field(index=True)
-    desc: Optional[str] = Field(default=None)
-    hero_id: int = Field(foreign_key="hero.id")
-    hero: Optional["Hero"] = Relationship(back_populates="books")
-
-class Hero(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
-    name: str = Field(index=True)
-    age: int = Field(default=0, index=True)
-    secret_name: str
-    email: str = Field(index=True, unique=True)
-    books: List[Book] = Relationship(back_populates="hero")
-    cars: List["Cars"] = Relationship(back_populates="owner")
 
 class Animal(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -25,17 +11,31 @@ class Animal(SQLModel, table=True):
     # hero_id: int = Field(foreign_key="owner.id")
     # Hero: Optional["Hero"] = Relationship(back_populates="animals")
     
-class Cars(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True, index=True)
-    name: str
-    color: str
-    owner_id: int = Field(foreign_key="hero.id")
-    owner: Optional["Hero"] = Relationship(back_populates="cars")
+class User(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
+    email: str = Field(index=True, unique=True)
+    password: str
+    role: str = Field(index=True)
+    create_at: datetime
     
-    # class Animal(SQLModel, table=True):
-    #     id: Optional[int] = Field(default=None, primary_key=True)
-    #     name: str
-    #     # category: str
-    #     place_of_birth: str
-    #     owner_id: Optional[int] = Field(default=None, foreign_key="user.id")
-    #     owner: Optional["User"] = Relationship(back_populates="animals")
+class Category(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
+    description: str = Field(index=True)
+    products: list[Product] = Relationship(back_populates="category")
+
+class Product(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key= True)
+    barcode: str = Field(index=True, unique=True)
+    name: str = Field(index=True)
+    description: str = Field(index=True)
+    price: float
+    is_active: bool
+    stock: int
+    created_at: datetime
+    category_id: int = Field(foreign_key="category.id")
+    category: Optional[Category] = Relationship(back_populates="products")
+
+
+    
