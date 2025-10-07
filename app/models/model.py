@@ -17,13 +17,14 @@ class User(SQLModel, table=True):
     email: str = Field(index=True, unique=True)
     password: str
     role: str = Field(index=True)
-    create_at: datetime
+    create_at: datetime = Field(default=datetime.now())
     
 class Category(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     name: str = Field(index=True)
     description: str = Field(index=True)
-    products: list[Product] = Relationship(back_populates="category")
+    products: list["Product"] = Relationship(back_populates="category")
+    created_at: datetime = Field(default=datetime.now())
 
 class Product(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key= True)
@@ -33,9 +34,9 @@ class Product(SQLModel, table=True):
     price: float
     is_active: bool
     stock: int
-    created_at: datetime
+    created_at: datetime = Field(default=datetime.now())
     category_id: int = Field(foreign_key="category.id")
-    category: Optional[Category] = Relationship(back_populates="products")
+    category: Optional["Category"] = Relationship(back_populates="products")
 
 
     

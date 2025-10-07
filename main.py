@@ -1,11 +1,11 @@
 from fastapi import FastAPI
 from app.core.db import create_db_and_tables
-from app.routers.hero import router as hero_router
 from app.core.config import settings
 from app.routers.animal import router as animal_router
-from app.routers.car import router as car_router
 from app.routers.auth import router as auth_router
 from app.routers.user import router as user_router
+from app.routers.product_type import router as product_type_router
+from app.routers.product import router as product_router
 
 app = FastAPI()
 
@@ -13,10 +13,10 @@ app = FastAPI()
 def on_startup():
     create_db_and_tables()
 
-app.include_router(hero_router)
 app.include_router(animal_router)
-app.include_router(car_router)
 app.include_router(auth_router)
+app.include_router(product_type_router)
+app.include_router(product_router)
 app.include_router(user_router, prefix=settings.API_V1_STR)
 
 @app.get("/")
