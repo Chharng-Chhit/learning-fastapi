@@ -5,6 +5,7 @@ from typing import Any
 from fastapi import APIRouter, Body, Depends, HTTPException, status
 from app.schemas.product_type_schema import ProductTypeCreate
 from app.models.model import Category
+from app.schemas.product_type_schema import ProductTypeRead
 
 router = APIRouter(prefix="/product-type", tags=["product-type"])
 
@@ -19,7 +20,7 @@ async def create(product_type: ProductTypeCreate, session: Session = Depends(get
     except:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Product type already exists")
 
-@router.get("/")
+@router.get("/", response_model=list[ProductTypeRead])
 async def read(session: Session = Depends(get_session)):
     return session.query(Category).all()
 
